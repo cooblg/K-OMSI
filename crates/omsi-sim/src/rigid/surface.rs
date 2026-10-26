@@ -14,6 +14,8 @@ impl RigidBody {
             if w.surface != w.surface_now {
                 (w.surface_was, w.surface_now, w.surface_mix) = (w.surface_now, w.surface, 0.0);
             }
+            // K-OMSI: black ice takes the grip of either road model
+            let ice = 1.0 - crate::road_ice::GRIP_LOSS * self.ice.clamp(0.0, 1.0);
             if !self.realistic {
                 // OMSI's grip for the surface under the tyre, as a share of `friction`
                 // (the body's own, which the coupled parts roll on)
@@ -27,11 +29,11 @@ impl RigidBody {
                         ) / self.friction
                     }
                     _ => 1.0,
-                };
+                } * ice;
                 w.rough = 0.0;
                 continue;
             }
-            w.mu_scale = realism::grip_scale(w.surface_now, self.wetness);
+            w.mu_scale = realism::grip_scale(w.surface_now, self.wetness) * ice;
             // the road under each tyre, eased from the old surface's over a metre
             let side = (w.attach.x > 0.0) as u8;
             let at = self.road_s + w.attach.y as f64;
