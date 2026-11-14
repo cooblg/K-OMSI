@@ -366,7 +366,11 @@ impl PeopleSim {
                     "t={:.1} nobody was put out for {bus:?} at stop {id}: {why}",
                     self.time
                 );
-                self.spawn_runner(world, net, id, bus, None, false, buses, bus_ix);
+                let called = bus == BusId::Player && self.runner_called == Some(id);
+                self.spawn_runner(world, net, id, bus, None, called, buses, bus_ix);
+                if called {
+                    self.runner_called = None;
+                }
             }
         }
     }
@@ -691,7 +695,7 @@ impl PeopleSim {
             .map(Source::Stroller);
         // (not for the player's bus: whoever runs for it was there to be seen before)
         let from = near.or_else(|| {
-            (bus != BusId::Player)
+            (bus != BusId::Player || self.runner_called == Some(id))
                 .then(|| {
                     self.start_behind(world, net, lane, s0, lane_len, stop_pos, fwd, jitter)
                         .map(Source::Spawn)
