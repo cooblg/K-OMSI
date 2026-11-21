@@ -9577,3 +9577,5 @@ _version: 2
 "Missing font replacement":
   en: "Missing font replacement"
 
+"Auto exposure":
+"Enhanced graphics: how strongly the picture's brightness follows what is in view (lamps, headlights, screens); lower it if the night pumps brighter and darker. Off keeps the brightness the time of day gives":
