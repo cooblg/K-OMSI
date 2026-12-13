@@ -2,7 +2,7 @@
 
 <p align="center"><b>Thank you Developer</b><br>5879, Aviatree</p>
 
-**K-OMSI 0.4** - [openOMSI](https://github.com/openOMSI-org/openOMSI) 개발판(main `f662b0c9`, 2026-12-10)을 바탕으로 K-OMSI 수정을 얹은 빌드입니다. K-OMSI는 공식 버전 출시와 별개로 공식 개발판의 새 커밋을 받아 넣으며, 버전도 0.4.x로 따로 매깁니다.
+**K-OMSI 0.4** - [openOMSI v0.3.60](https://github.com/openOMSI-org/openOMSI/releases/tag/v0.3.60)(2026-12-12)을 바탕으로 K-OMSI 수정을 얹은 빌드입니다. K-OMSI는 공식 버전 출시와 별개로 공식 개발판의 새 커밋을 받아 넣으며, 버전도 0.4.x로 따로 매깁니다.
 
 > **비공식 포크입니다.** K-OMSI는 공식 openOMSI(openOMSI.org)와 관계없는 독립 프로젝트이며, openOMSI의 이름·로고는 원작자의 것입니다([TRADEMARKS.md](https://github.com/pcy200409/K-OMSI/blob/release/TRADEMARKS.md)). 문제는 공식 저장소가 아니라 [K-OMSI 이슈](https://github.com/pcy200409/K-OMSI/issues)로 알려 주세요.
 >
@@ -10,6 +10,8 @@
 
 > **초기 단계 프로젝트입니다. 버그가 있을 수 있습니다.** OMSI 2 정품이 설치되어 있어야 실행됩니다. 이 프로그램에는 게임 콘텐츠가 들어 있지 않습니다.
 
+> **0.4.39: openOMSI v0.3.60 기반으로 다시 빌드했습니다.** 0.4.38(공식 개발판 `f662b0c9`, 12-10) 뒤로 공식에 들어간 287개 커밋이 모두 들어 있고, K-OMSI 기능은 0.4.38과 같습니다. 공식이 "사실적인 도로 물리" 설정을 잠시 거둬들여, 그 설정에 붙어 있던 K-OMSI 부분(침수 · 블랙아이스 · 포트홀이 도로 물리를 고르는 것)은 공식 OMSI 2 타이어 모델 위에서 동작합니다. 로딩 화면은 공식의 새 로딩 화면에 K-OMSI 로고를 넣었습니다.
+>
 > **0.4.33 이하에서 올 때는 직접 받아 주세요.** 0.4.34부터 업데이트 알림이 같은 계열 안에서만 뜨도록 바뀌었고, 본선 릴리스는 GitHub의 "Latest"로 표시하지 않습니다. 그래서 0.4.33과 0.4.32.x는 0.4.34를 알려 주지 않습니다. 이번 한 번은 아래 파일을 직접 받아 덮어써 주세요. 0.4.34부터는 다음 본선 판(0.4.35, ...)을 다시 알려 줍니다.
 >
 > **승객 진상 팩용 플러그인 함수를 뺐습니다.** `people.hold/stay/leave/move/cancel/runner`는 0.4.34부터 플러그인에 없습니다. 종이승차권(`people.take_ticket`)은 그대로입니다.
